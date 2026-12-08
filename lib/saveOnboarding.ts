@@ -305,6 +305,14 @@ export async function saveOnboardingProfile(
       privateError,
     );
 
+    if (privateError.message.includes("date_of_birth_under_18")) {
+      throw new Error("You must be at least 18 to use UmeLike.");
+    }
+
+    if (privateError.message.includes("date_of_birth_")) {
+      throw new Error("That date of birth was not accepted.");
+    }
+
     throw new Error(
       "We couldn't save your birthday. Please try again.",
     );
@@ -573,6 +581,10 @@ export async function saveOnboardingProfile(
       "Completion error:",
       completeError,
     );
+
+    if (completeError.message.includes("date_of_birth_required")) {
+      throw new Error("Add your date of birth to finish your profile.");
+    }
 
     throw new Error(
       "Your profile was saved, but we couldn't finish onboarding. Please try again.",
